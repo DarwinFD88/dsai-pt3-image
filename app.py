@@ -3,6 +3,7 @@ import numpy as np
 from PIL import Image
 from transformers import AutoImageProcessor
 import joblib
+import os
 
 processor = AutoImageProcessor.from_pretrained("google/vit-base-patch16-224")
 clf = joblib.load("model.pkl")   # your scikit-learn model
@@ -21,4 +22,5 @@ interface = gr.Interface(
     title="Image Classification (joblib pipeline)",
     description="Upload an image and classify it using a custom model trained on ViT-processed features."
 )
-interface.launch(debug=True)
+
+interface.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
