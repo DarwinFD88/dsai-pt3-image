@@ -1,0 +1,7 @@
+gradio
+gunicorn
+joblib
+scikit-learn
+transformers
+torch
+pillow
